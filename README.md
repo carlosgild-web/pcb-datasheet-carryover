@@ -23,7 +23,7 @@ field, or you're told why.**
 
 ### The 2½-minute video: the real tool, under the hood
 
-[![Video poster: the update report next to the "Under the hood" panel, which shows Get-PcbRejectReason and the refused value from the take](docs/showcase/poster.png)](docs/video.md)
+https://github.com/user-attachments/assets/3422e448-c349-4423-90bb-fa227e3d8dc7
 
 The same flow, next to the code that runs at each step and the data of that take. Then the measured comparison
 with the previous version. **[What it shows, and is it real? →](docs/video.md)**
