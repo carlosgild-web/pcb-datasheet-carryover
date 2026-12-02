@@ -1,0 +1,119 @@
+﻿<Window x:Class="PCB_Spec.UpdateDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Tag="UpdateDialog" Title="Update available" Width="580" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Style="{DynamicResource AppWindow}" Background="{DynamicResource SurfaceBrush}">
+    <!-- v1.2.0 [UI-5] Update offer: version comparison + three option cards
+         (replaces the 4 stacked buttons of ConfirmCopyFileToProject.xaml) -->
+    <StackPanel>
+        <StackPanel Margin="24,22,24,16">
+            <!-- Header -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource WarningBgBrush}" Margin="0,0,14,0">
+                    <TextBlock Text="&#xE896;" Style="{DynamicResource Glyph}" FontSize="18" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource WarningBrush}"/>
+                </Border>
+                <TextBlock x:Name="txtTitle" Grid.Column="1" Text="A newer TD4PCB template is available"
+                           Style="{DynamicResource Title}" VerticalAlignment="Center"/>
+            </Grid>
+
+            <!-- Version comparison -->
+            <Border Style="{DynamicResource Card}" Background="{DynamicResource PageBrush}" Padding="16,12" Margin="0,0,0,18">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Your file" Style="{DynamicResource Caption}"/>
+                        <TextBlock x:Name="txtVerOld" Text="2023/01a" Style="{DynamicResource Subtitle}" FontSize="18"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="&#xE72A;" Style="{DynamicResource Glyph}" FontSize="18" Margin="16,0"
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="New template" Style="{DynamicResource Caption}"/>
+                        <TextBlock x:Name="txtVerNew" Text="2024/01a" Style="{DynamicResource Subtitle}" FontSize="18"
+                                   Foreground="{DynamicResource AccentBrush}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="What would you like to do?" Style="{DynamicResource Subtitle}" Margin="0,0,0,10"/>
+
+            <!-- Option 1: autofill (only TD4PCB from 2019) -->
+            <Button x:Name="btnCarryOver" Style="{DynamicResource CardButton}" Margin="0,0,0,8"
+                    AutomationProperties.Name="Update and carry over my data (recommended)">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE8C8;" Style="{DynamicResource Glyph}" FontSize="20" VerticalAlignment="Top" Margin="0,2,0,0"
+                               Foreground="{DynamicResource AccentBrush}"/>
+                    <StackPanel Grid.Column="1">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Update and carry over my data" Style="{DynamicResource Subtitle}"/>
+                            <Border Style="{DynamicResource Pill}" Background="{DynamicResource AccentBrush}" Margin="10,0,0,0" Padding="8,1,8,2">
+                                <TextBlock Text="Recommended" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextOnAccentBrush}"/>
+                            </Border>
+                        </StackPanel>
+                        <TextBlock Style="{DynamicResource Caption}" FontSize="13" Margin="0,3,0,0"
+                                   Text="Backs up your file, copies your entries into the new version, then opens both files for you to review."/>
+                    </StackPanel>
+                </Grid>
+            </Button>
+
+            <!-- Option 2: new version only -->
+            <Button x:Name="btnNewOnly" Style="{DynamicResource CardButton}" Margin="0,0,0,8"
+                    AutomationProperties.Name="Update, I will fill it in myself">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE8E5;" Style="{DynamicResource Glyph}" FontSize="20" VerticalAlignment="Top" Margin="0,2,0,0"
+                               Foreground="{DynamicResource AccentBrush}"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Update, I'll fill it in myself" Style="{DynamicResource Subtitle}"/>
+                        <TextBlock Style="{DynamicResource Caption}" FontSize="13" Margin="0,3,0,0"
+                                   Text="Backs up your file and installs the empty new version. Your entries are not copied."/>
+                    </StackPanel>
+                </Grid>
+            </Button>
+
+            <!-- Option 3: keep -->
+            <Button x:Name="btnKeep" Style="{DynamicResource CardButton}"
+                    AutomationProperties.Name="Keep my current file">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE8A5;" Style="{DynamicResource Glyph}" FontSize="20" VerticalAlignment="Top" Margin="0,2,0,0"
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="Keep my current file" Style="{DynamicResource Subtitle}"/>
+                        <TextBlock Style="{DynamicResource Caption}" FontSize="13" Margin="0,3,0,0"
+                                   Text="Opens your file as it is. You can update later."/>
+                    </StackPanel>
+                </Grid>
+            </Button>
+            <CheckBox x:Name="chkDontRemind" Style="{DynamicResource AppCheckBox}" Margin="56,10,0,0"
+                      Content="Don't remind me about this version again"/>
+        </StackPanel>
+
+        <!-- Footer -->
+        <Border Background="{DynamicResource PageBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="24,14">
+            <Button x:Name="btnClose" Content="Close" Style="{DynamicResource SecondaryButton}" HorizontalAlignment="Right" IsCancel="True"/>
+        </Border>
+    </StackPanel>
+</Window>

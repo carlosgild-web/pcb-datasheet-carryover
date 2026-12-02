@@ -1,0 +1,50 @@
+﻿<Window x:Class="PCB_Spec.AddToProjectDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Tag="AddToProject" Title="Add data sheet" Width="520" SizeToContent="Height"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Style="{DynamicResource AppWindow}" Background="{DynamicResource SurfaceBrush}">
+    <!-- v1.2.0 [UI-5] Data sheet missing in the project: add a copy of the template -->
+    <StackPanel>
+        <StackPanel Margin="24,22,24,20">
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid Width="48" Height="48" Margin="0,0,14,0">
+                    <Border CornerRadius="24" Background="{DynamicResource AccentSubtleBrush}"/>
+                    <TextBlock x:Name="glyphIcon" Text="&#xE710;" Style="{DynamicResource Glyph}" FontSize="20"
+                               HorizontalAlignment="Center" Foreground="{DynamicResource AccentBrush}"/>
+                    <Image x:Name="imgIcon" AutomationProperties.Name="Data sheet icon"/>
+                </Grid>
+                <TextBlock x:Name="txtTitle" Grid.Column="1" Text="Add TD4PCB to this project?"
+                           Style="{DynamicResource Title}" VerticalAlignment="Center"/>
+            </Grid>
+            <TextBlock x:Name="txtBody" Style="{DynamicResource Body}"
+                       Text="This data sheet isn't in the project yet. A copy of the current template will be added to the project's PCBSpec folder and opened in Excel."/>
+            <Border Style="{DynamicResource Card}" Background="{DynamicResource PageBrush}" Padding="14,10" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="&#xE8A5;" Style="{DynamicResource Glyph}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,10,0"/>
+                    <StackPanel Grid.Column="1">
+                        <TextBlock x:Name="txtFile" Text="TD4PCB.xlsx" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="txtDetail" Text="Template version 2024/01a" Style="{DynamicResource Caption}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </StackPanel>
+        <Border Background="{DynamicResource PageBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="24,14">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="btnCancel" Content="Cancel" Style="{DynamicResource SecondaryButton}" IsCancel="True" Margin="0,0,8,0"/>
+                <Button x:Name="btnAdd" Content="Add to project" Style="{DynamicResource PrimaryButton}" IsDefault="True"/>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</Window>

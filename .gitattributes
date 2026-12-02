@@ -1,0 +1,12 @@
+# Windows PowerShell 5.1 + WPF: keep CRLF in working copy
+*.ps1   text eol=crlf
+*.psm1  text eol=crlf
+*.xaml  text eol=crlf
+*.md    text eol=crlf
+VERSION text eol=crlf
+*.bat   text eol=crlf
+
+# Excel templates are binary (no diff/merge)
+*.xlsx  binary
+*.xls   binary
+*.ico   binary

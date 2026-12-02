@@ -1,0 +1,79 @@
+1
+00:00:00,000 --> 00:00:05,790
+PCB Spec: a desktop tool for the Excel data sheets of PCB designs in Zuken CR-8000.
+
+2
+00:00:05,790 --> 00:00:15,450
+Every few months the company template gets a new version. Each design's data sheet has to move to it, with everything the engineer already typed.
+
+3
+00:00:15,450 --> 00:00:22,550
+The old copy worked by cell address: one inserted row, and the values below it land in the wrong fields.
+
+4
+00:00:22,550 --> 00:00:30,030
+2.0 reads both files' XML and names every input field by its row label and item code, not by its cell address.
+
+5
+00:00:30,030 --> 00:00:36,190
+So a moved row is still the same field. What can't be matched is reported, never guessed.
+
+6
+00:00:36,190 --> 00:00:45,844
+The demo design that ships with the repo. TD4PCB is one template version behind.
+
+7
+00:00:45,844 --> 00:00:55,253
+A newer template exists. The recommended option backs up the file and carries the entries over.
+
+8
+00:00:55,253 --> 00:01:02,753
+Before anything is written, a preview: 284 values, 2 new fields, 2 removed, and about 2 that may not fit.
+
+9
+00:01:02,753 --> 00:01:13,140
+The plan matches fields by name and item code. A moved row is still the same field.
+
+10
+00:01:13,140 --> 00:01:18,180
+Excel writes each value, then checks it with the cell's own validation.
+
+11
+00:01:18,180 --> 00:01:23,680
+282 values carried over. The 2 the new version refuses were not written.
+
+12
+00:01:23,680 --> 00:01:30,493
+Each one is listed with the reason and the options the new version allows.
+
+13
+00:01:30,493 --> 00:01:34,493
+Show in Excel selects the field in the new file.
+
+14
+00:01:34,493 --> 00:01:40,820
+The row moved from G52 to G53, and its dropdown no longer offers HASL lead-free.
+
+15
+00:01:40,820 --> 00:01:54,211
+All changes lists every field with its old and new cell. The same report is saved as HTML, next to a dated backup.
+
+16
+00:01:54,211 --> 00:02:01,211
+The same change, run through the v1.2 copy and through 2.0, by tests\Compare-Versions.ps1.
+
+17
+00:02:01,211 --> 00:02:08,211
+v1.2 put 135 of 284 values in the right field and left 77 inputs Excel rejects. 2.0: 282, and 0.
+
+18
+00:02:08,211 --> 00:02:14,211
+The robot that drove this video is the one the GUI end-to-end tests use.
+
+19
+00:02:14,211 --> 00:02:20,311
+Unit, Excel and GUI tests run locally; the unit tests and the coding standard run in CI.
+
+20
+00:02:20,311 --> 00:02:26,811
+Recorded from the real tool on its demo design. Waits over 3 seconds are cut and labelled.

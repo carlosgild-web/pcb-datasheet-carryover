@@ -1,0 +1,147 @@
+{
+  "about": "The README video: slides, then the real tool driven by the UI robot (tests\\showcase\\Record-Demo.ps1 -Pace Video), then the measured comparison. App rows are cut from the take by its cues; callouts are resolved by video\\CodeExcerpt.ps1; payloads come from the take's own cues.json (data). Build: .\\video\\Build-Video.ps1",
+  "segments": [
+    {
+      "id": "title", "type": "slide", "seconds": 5.5, "layout": "title",
+      "heading": "PCB Spec",
+      "lead": "Carries a PCB technical data sheet into a new template version, field by field.",
+      "tagline": "Every value lands in the right field, or you're told why.",
+      "foot": "Windows PowerShell 5.1  ·  WPF  ·  Excel COM + Open XML  ·  Pester",
+      "subs": [ { "at": 0, "text": "PCB Spec: a desktop tool for the Excel data sheets of PCB designs in Zuken CR-8000." } ]
+    },
+    {
+      "id": "problem", "type": "slide", "seconds": 14, "layout": "problem",
+      "heading": "The problem",
+      "boxes": [
+        { "title": "Your data sheet, 2023/01a", "text": "Hundreds of entries: layers, surface finish, panel, marking..." },
+        { "title": "The new template, 2025/01a", "text": "A row inserted, a row deleted, a dropdown option removed, a range changed", "hot": true }
+      ],
+      "lead": "Up to v1.2 the copy worked by cell address. Below an inserted row, values land in the field above their own, and nothing says so.",
+      "subs": [
+        { "at": 0, "text": "Every few months the company template gets a new version. Each design's data sheet has to move to it, with everything the engineer already typed." },
+        { "at": 7, "text": "The old copy worked by cell address: one inserted row, and the values below it land in the wrong fields." }
+      ]
+    },
+    {
+      "id": "key", "type": "slide", "seconds": 12, "layout": "key",
+      "heading": "How 2.0 finds a field",
+      "subs": [
+        { "at": 0, "text": "2.0 reads both files' XML and names every input field by its row label and item code, not by its cell address." },
+        { "at": 6, "text": "So a moved row is still the same field. What can't be matched is reported, never guessed." }
+      ]
+    },
+    {
+      "id": "main", "type": "app", "from": ["main", -1.0], "to": ["click_pcb", 0],
+      "step": "Status",
+      "subs": [ { "at": 0, "text": "The demo design that ships with the repo. TD4PCB is one template version behind." } ],
+      "panel": {
+        "heading": "Each card's status comes from a background scan",
+        "callouts": [
+          { "file": "PCBSpec\\Excel.ps1", "function": "Start-PcbStatusScan", "match": ["CreateRunspace", "Get-PcbProjectStatus -Project", "BeginInvoke"] }
+        ],
+        "payload": { "label": "Card status, this take", "data": "cards" }
+      }
+    },
+    {
+      "id": "update", "type": "app", "from": ["click_pcb", 0], "to": ["click_carry_over", 0],
+      "step": "Status",
+      "subs": [ { "at": 0, "text": "A newer template exists. The recommended option backs up the file and carries the entries over." } ],
+      "panel": {
+        "heading": "An update is offered only when the template is newer",
+        "callouts": [
+          { "file": "PCBSpec\\Core.ps1", "function": "Compare-PcbVersion", "match": ["YearBased -ne", "Sign\\(\\$x - \\$y\\)"], "context": 1 }
+        ],
+        "payload": { "label": "Versions, this take", "data": "versions" }
+      }
+    },
+    {
+      "id": "preview", "type": "app", "from": ["click_carry_over", 0], "to": ["start", 0],
+      "step": "Plan",
+      "subs": [
+        { "at": 0, "text": "Before anything is written, a preview: 284 values, 2 new fields, 2 removed, and about 2 that may not fit." },
+        { "at": 7.5, "text": "The plan matches fields by name and item code. A moved row is still the same field." }
+      ],
+      "panel": {
+        "heading": "Planning: match old fields to new ones",
+        "callouts": [
+          { "file": "PCBSpec\\Core.ps1", "function": "Set-PcbFieldKey", "match": ["\\$rowKey = \"\\$label\\|\\$code\"", "\\$item.Key = "] },
+          { "file": "PCBSpec\\Core.ps1", "function": "Compare-PcbInputField", "match": ["byKey.ContainsKey\\(\\$old.Key\\)", "byCode\\[", "byLabel\\[", "Status 'Removed'"] }
+        ],
+        "payload": { "label": "A moved field, this take", "data": "moved.0" }
+      }
+    },
+    {
+      "id": "carry", "type": "app", "from": ["start", 0], "to": ["report", 0], "cut": { "seconds": 3, "label": "Carry-over with Excel" },
+      "step": "Write",
+      "subs": [ { "at": 0, "text": "Excel writes each value, then checks it with the cell's own validation." } ],
+      "panel": {
+        "heading": "Write, then let Excel's validation decide",
+        "callouts": [
+          { "file": "PCBSpec\\Excel.ps1", "function": "Copy-PcbInputValue", "match": ["\\[bool\\]\\$range\\.Validation\\.Value", "# Pass 1", "undo: template value"], "context": 1 }
+        ]
+      }
+    },
+    {
+      "id": "report", "type": "app", "from": ["report", 0], "to": ["click_show_in_excel", 0],
+      "step": "Report",
+      "subs": [
+        { "at": 0, "text": "282 values carried over. The 2 the new version refuses were not written." },
+        { "at": 5.5, "text": "Each one is listed with the reason and the options the new version allows." }
+      ],
+      "panel": {
+        "heading": "A refused value is reported, not forced in",
+        "callouts": [
+          { "file": "PCBSpec\\Excel.ps1", "function": "Get-PcbRejectReason", "match": ["^\\s*3 \\{ return"] }
+        ],
+        "payload": { "label": "Refused value, this take", "data": "needs_review.0" }
+      }
+    },
+    {
+      "id": "excel", "type": "app", "from": ["click_show_in_excel", 0], "to": ["excel_closed", 0],
+      "step": "Report",
+      "subs": [
+        { "at": 0, "text": "Show in Excel selects the field in the new file." },
+        { "at": 4, "text": "The row moved from G52 to G53, and its dropdown no longer offers HASL lead-free." }
+      ],
+      "panel": {
+        "heading": "Show in Excel: the user's own Excel, the exact cell",
+        "callouts": [
+          { "file": "PCBSpec\\Excel.ps1", "function": "Show-PcbCellInExcel", "match": ["GetActiveObject", "FullName -eq \\$File", "Range\\(\\$Address\\).Select"] }
+        ]
+      }
+    },
+    {
+      "id": "all", "type": "app", "from": ["excel_closed", 0], "to": ["done", 0.6],
+      "step": "Report",
+      "subs": [ { "at": 0, "text": "All changes lists every field with its old and new cell. The same report is saved as HTML, next to a dated backup." } ],
+      "panel": {
+        "heading": "Backup first, verified; then the swap and the report",
+        "callouts": [
+          { "file": "PCBSpec\\UI.ps1", "function": "Invoke-PcbCarryOverWork", "match": ["New-PcbBackupPath", "Length -ne", "your file was not changed", "\\$reportFile = "] }
+        ],
+        "payload": { "label": "Summary, this take", "data": "summary" }
+      }
+    },
+    {
+      "id": "compare", "type": "slide", "seconds": 14, "layout": "compare",
+      "heading": "Same input, both algorithms",
+      "subs": [
+        { "at": 0, "text": "The same change, run through the v1.2 copy and through 2.0, by tests\\Compare-Versions.ps1." },
+        { "at": 7, "text": "v1.2 put 135 of 284 values in the right field and left 77 inputs Excel rejects. 2.0: 282, and 0." }
+      ]
+    },
+    {
+      "id": "tests", "type": "slide", "seconds": 12, "layout": "tests",
+      "heading": "How it is kept honest",
+      "subs": [
+        { "at": 0, "text": "The robot that drove this video is the one the GUI end-to-end tests use." },
+        { "at": 6, "text": "Unit, Excel and GUI tests run locally; the unit tests and the coding standard run in CI." }
+      ]
+    },
+    {
+      "id": "end", "type": "slide", "seconds": 6.5, "layout": "end",
+      "heading": "github.com/carlosgild-web/pcb-datasheet-carryover",
+      "subs": [ { "at": 0, "text": "Recorded from the real tool on its demo design. Waits over 3 seconds are cut and labelled." } ]
+    }
+  ]
+}

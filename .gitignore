@@ -1,0 +1,24 @@
+# Excel lock / temp files
+~$*.xlsx
+~$*.xls
+*.tmp
+
+# Files the tool creates at runtime inside project folders
+previewNewVersion_*.xlsx
+[0-9]*_TD4*.xlsx
+ZPCBSpec_TD4PCB.xml
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Test run output (screenshots, NUnit results)
+tests/output/
+
+# Demo design + templates for manual testing (tools\New-DemoDesign.ps1)
+sandbox/
+
+# Video and GIF tooling (video\): dependencies and recordings (docs\showcase\ keeps the published assets)
+node_modules/
+video/out/

@@ -1,0 +1,172 @@
+<Window x:Class="PCB_Spec.ReportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Tag="Report" Title="Update report" Width="900" Height="680" MinWidth="720" MinHeight="480"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+        Style="{DynamicResource AppWindow}" Background="{DynamicResource SurfaceBrush}">
+    <!-- v2.0.0 [CO-7] Carry-over report: what was carried over and what needs the user's
+         attention, old value next to the new file. Replaces ResultDialog.xaml (v1.2.0). -->
+    <Window.Resources>
+        <Style x:Key="Tile" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource PageBrush}"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="14,10"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style x:Key="FilterButton" TargetType="RadioButton">
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource FocusRing}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" CornerRadius="14" Padding="12,4" BorderThickness="1"
+                                BorderBrush="{DynamicResource BorderStrongBrush}" Background="{DynamicResource SurfaceBrush}">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextOnAccentBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <DockPanel>
+        <!-- Footer -->
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource PageBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" Padding="24,14">
+            <Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="-8,0,0,0">
+                    <Button x:Name="btnOpenReport" Style="{DynamicResource SubtleButton}" AutomationProperties.Name="Open full report">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE8A5;" Style="{DynamicResource Glyph}" Margin="0,0,8,0"/>
+                            <TextBlock Text="Open full report"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="btnOpenFolder" Style="{DynamicResource SubtleButton}" AutomationProperties.Name="Open working folder">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE838;" Style="{DynamicResource Glyph}" Margin="0,0,8,0"/>
+                            <TextBlock Text="Open working folder"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <Button x:Name="btnDone" Content="Done" Style="{DynamicResource PrimaryButton}" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
+            </Grid>
+        </Border>
+
+        <StackPanel DockPanel.Dock="Top" Margin="24,22,24,0">
+            <!-- Header -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border x:Name="bdHeaderIcon" Width="40" Height="40" CornerRadius="20" Background="{DynamicResource SuccessBgBrush}" Margin="0,0,14,0">
+                    <TextBlock x:Name="glyphHeader" Text="&#xE73E;" Style="{DynamicResource Glyph}" FontSize="18" HorizontalAlignment="Center" Foreground="{DynamicResource SuccessBrush}"/>
+                </Border>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="txtTitle" Text="TD4PCB updated to 2025/01a" Style="{DynamicResource Title}"/>
+                    <TextBlock x:Name="txtSubtitle" Style="{DynamicResource Caption}" FontSize="13" Margin="0,2,0,0"
+                               Text="Excel has opened the new file and your backup. Please check the fields below."/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Counters -->
+            <UniformGrid Columns="4" Margin="0,0,-8,14">
+                <Border Style="{StaticResource Tile}">
+                    <StackPanel>
+                        <TextBlock x:Name="txtCopied" Text="0" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"/>
+                        <TextBlock Text="carried over" Style="{DynamicResource Caption}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Tile}" Background="{DynamicResource WarningBgBrush}">
+                    <StackPanel>
+                        <TextBlock x:Name="txtReview" Text="0" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}"/>
+                        <TextBlock Text="need your attention" Style="{DynamicResource Caption}" Foreground="{DynamicResource WarningBrush}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Tile}">
+                    <StackPanel>
+                        <TextBlock x:Name="txtNew" Text="0" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                        <TextBlock Text="new fields to fill in" Style="{DynamicResource Caption}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Tile}">
+                    <StackPanel>
+                        <TextBlock x:Name="txtRemoved" Text="0" FontSize="24" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="no longer in the template" Style="{DynamicResource Caption}"/>
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <!-- Filter -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                <RadioButton x:Name="rbToCheck" Style="{StaticResource FilterButton}" GroupName="filter" IsChecked="True" Content="To check"/>
+                <RadioButton x:Name="rbAll" Style="{StaticResource FilterButton}" GroupName="filter" Content="All changes"/>
+                <TextBlock x:Name="txtBackup" Style="{DynamicResource Caption}" VerticalAlignment="Center" Margin="12,0,0,0" Text="Backup: -"/>
+            </StackPanel>
+
+            <!-- Column headers -->
+            <Grid Margin="12,0,12,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2.2*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="140"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="FIELD" Style="{DynamicResource Caption}" FontWeight="SemiBold"/>
+                <TextBlock Grid.Column="1" Text="YOUR OLD VALUE" Style="{DynamicResource Caption}" FontWeight="SemiBold"/>
+                <TextBlock Grid.Column="2" Text="IN THE NEW FILE" Style="{DynamicResource Caption}" FontWeight="SemiBold"/>
+                <TextBlock Grid.Column="3" Text="STATUS" Style="{DynamicResource Caption}" FontWeight="SemiBold"/>
+            </Grid>
+        </StackPanel>
+
+        <!-- Field list (items are prepared by Show-PcbReportDialog: display texts + brushes) -->
+        <ScrollViewer Margin="24,0,24,12" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <TextBlock x:Name="txtEmpty" Visibility="Collapsed" Style="{DynamicResource Body}" Margin="12" Foreground="{DynamicResource SuccessBrush}"
+                           Text="Nothing to check: every value was carried over."/>
+                <ItemsControl x:Name="lstFields" AutomationProperties.Name="Fields of the update">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" Padding="12,9">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2.2*"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="140"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <StackPanel Margin="0,0,10,0">
+                                        <TextBlock Text="{Binding FieldText}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding WhereText}" Style="{DynamicResource Caption}"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="1" Text="{Binding OldText}" TextWrapping="Wrap" Margin="0,0,10,0"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding NewText}" TextWrapping="Wrap" Margin="0,0,10,0"/>
+                                    <StackPanel Grid.Column="3">
+                                        <Border CornerRadius="10" Padding="8,2,10,3" HorizontalAlignment="Left" Background="{Binding StatusBackground}">
+                                            <TextBlock Text="{Binding StatusText}" FontSize="12" Foreground="{Binding StatusForeground}"/>
+                                        </Border>
+                                        <Button Content="Show in Excel" Tag="{Binding NewAddress}" Style="{DynamicResource SubtleButton}"
+                                                HorizontalAlignment="Left" Margin="-8,2,0,0" FontSize="12" Visibility="{Binding ShowVisibility}"
+                                                AutomationProperties.Name="Show this field in Excel"/>
+                                    </StackPanel>
+                                    <TextBlock Grid.Row="1" Grid.ColumnSpan="4" Text="{Binding DetailText}" Style="{DynamicResource Caption}"
+                                               FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0" Visibility="{Binding DetailVisibility}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

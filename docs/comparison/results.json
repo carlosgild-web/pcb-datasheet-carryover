@@ -1,0 +1,68 @@
+{
+    "scenario":  "Sample TD4PCB 2023/01a (every field filled) carried into 2025/01a: 1 row inserted, 1 row deleted, 1 dropdown option removed, 1 number range changed",
+    "expected_values":  284,
+    "template_formulas":  7,
+    "legacy":  {
+                   "version":  "1.2.0",
+                   "right_field":  135,
+                   "rejected_by_excel":  77,
+                   "formulas":  7,
+                   "cells_written":  238,
+                   "user_told":  "rows 1-4, 6-8, 17, 37-38, 103-121, 173+ are not copied"
+               },
+    "carryover":  {
+                      "version":  "2.x",
+                      "right_field":  282,
+                      "rejected_by_excel":  0,
+                      "formulas":  7,
+                      "cells_written":  282,
+                      "to_check":  2,
+                      "new_fields":  2,
+                      "removed":  2,
+                      "user_told":  "each field to check, with the reason and the allowed options"
+                  },
+    "fields_to_check":  [
+                            {
+                                "status":  "New - please fill in",
+                                "field":  "Data package revision:",
+                                "old_cell":  "",
+                                "new_cell":  "R21",
+                                "old_value":  ""
+                            },
+                            {
+                                "status":  "New - please fill in",
+                                "field":  "Data package revision:",
+                                "old_cell":  "",
+                                "new_cell":  "G21",
+                                "old_value":  ""
+                            },
+                            {
+                                "status":  "Check this value",
+                                "field":  "Surface finish:",
+                                "old_cell":  "G52",
+                                "new_cell":  "G53",
+                                "old_value":  "HASL lead-free"
+                            },
+                            {
+                                "status":  "Check this value",
+                                "field":  "Array (Panel):",
+                                "old_cell":  "G65",
+                                "new_cell":  "G66",
+                                "old_value":  "1"
+                            },
+                            {
+                                "status":  "No longer in template",
+                                "field":  "Teardrops:",
+                                "old_cell":  "R112",
+                                "new_cell":  "",
+                                "old_value":  "DEMO Names:"
+                            },
+                            {
+                                "status":  "No longer in template",
+                                "field":  "Teardrops:",
+                                "old_cell":  "G112",
+                                "new_cell":  "",
+                                "old_value":  "No"
+                            }
+                        ]
+}

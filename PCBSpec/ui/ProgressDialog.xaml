@@ -1,0 +1,22 @@
+﻿<Window x:Class="PCB_Spec.ProgressDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Tag="Progress" Title="Updating data sheet" Width="520" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" Topmost="True"
+        Style="{DynamicResource AppWindow}" Background="{DynamicResource SurfaceBrush}">
+    <!-- v1.2.0 [UI-5] Autofill progress: current step + progress bar, cell log in an expander -->
+    <StackPanel Margin="24,22,24,22">
+        <TextBlock x:Name="txtTitle" Text="Updating TD4PCB" Style="{DynamicResource Title}"/>
+        <TextBlock x:Name="txtStep" Text="Preparing..." Style="{DynamicResource Body}" Margin="0,10,0,10"/>
+        <ProgressBar x:Name="pbProgress" Style="{DynamicResource AppProgressBar}" Minimum="0" Maximum="100" Value="0"/>
+        <TextBlock Text="Please don't open the files in Excel until this window closes." Style="{DynamicResource Caption}" Margin="0,10,0,0"/>
+        <Expander x:Name="expDetails" Header="Details" Margin="0,12,0,0" Foreground="{DynamicResource TextSecondaryBrush}">
+            <TextBox x:Name="txtLog" Height="150" Margin="0,8,0,0" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                     VerticalScrollBarVisibility="Auto" TextWrapping="NoWrap" BorderBrush="{DynamicResource BorderBrush}"
+                     Background="{DynamicResource PageBrush}" Padding="6"/>
+        </Expander>
+    </StackPanel>
+</Window>

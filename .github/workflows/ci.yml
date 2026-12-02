@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    # Unit tests and the coding standard (PSScriptAnalyzer, help, exports, ASCII).
+    # The Excel integration and GUI end-to-end suites need Microsoft Excel, which GitHub's
+    # runners don't have: they run locally with .\tests\Run-Tests.ps1 (see TESTING.md).
+    name: Unit tests (Windows PowerShell 5.1)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pester 5 and PSScriptAnalyzer
+        shell: powershell
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -MinimumVersion 5.0 -Force -SkipPublisherCheck -Scope CurrentUser
+          Install-Module PSScriptAnalyzer -MinimumVersion 1.24 -Force -Scope CurrentUser
+
+      - name: Unit tests
+        shell: powershell
+        run: .\tests\Run-Tests.ps1 -Fast
